@@ -1,10 +1,10 @@
-variable "resource_group_name" {
+variable "resource_group" {
   description = "The name of the resource group."
   type        = string
   default     = "my-resource-group"
 }
 
-variable "location_name" {
+variable "location" {
   description = "The location of the resource group."
   type        = string
   default     = "Denmark East"
