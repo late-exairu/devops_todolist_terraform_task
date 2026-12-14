@@ -1,7 +1,7 @@
-variable "resource_group" {
+variable "resource_group_name" {
   description = "The name of the resource group."
   type        = string
-  default     = "my-resource-group"
+  default     = "mate-azure-task-12"
 }
 
 variable "location" {

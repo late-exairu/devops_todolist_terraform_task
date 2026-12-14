@@ -12,15 +12,31 @@ provider "azurerm" {
 }
 
 resource "azurerm_resource_group" "example" {
-  name     = var.resource_group
+  name     = var.resource_group_name
   location = var.location
 }
 
 
-# module "compute" {
-#   source              = "./modules/compute"
-#   resource_group_name = module.network.resource_group_name
-#   location            = module.network.resource_group_location
-#   subnet_id           = module.network.subnet_id
-#   public_ip_id        = module.network.public_ip_id
-# }
+module "network" {
+  source = "./modules/network"
+
+  resource_group_name = azurerm_resource_group.example.name
+  location            = azurerm_resource_group.example.location
+  tags                = var.tags
+}
+
+module "compute" {
+  source = "./modules/compute"
+
+  resource_group_name = azurerm_resource_group.example.name
+  location            = azurerm_resource_group.example.location
+  tags                = var.tags
+}
+
+module "storage" {
+  source = "./modules/storage"
+
+  resource_group_name = azurerm_resource_group.example.name
+  location            = azurerm_resource_group.example.location
+  tags                = var.tags
+}

@@ -1,3 +1,24 @@
+variable "resource_group_name" {
+  description = "The name of the resource group."
+  type        = string
+}
+
+variable "location" {
+  description = "The location of the resource group."
+  type        = string
+}
+
+variable "tags" {
+  description = "A map of tags to assign to the resources."
+  type        = map(string)
+}
+
+variable "pip_address_allocation" {
+  description = "The allocation method for the private IP address."
+  type        = string
+  default     = "Static"
+}
+
 variable "vm_name" {
   description = "The name of the virtual machine."
   type        = string
