@@ -10,7 +10,7 @@ output "virtual_network_name" {
 
 output "subnet_id" {
   description = "The ID of the subnet."
-  value       = one(azurerm_virtual_network.example.subnet).id
+  value       = azurerm_subnet.example.id
 }
 
 output "network_security_group_id" {
