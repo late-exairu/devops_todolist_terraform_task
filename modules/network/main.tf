@@ -35,14 +35,25 @@ resource "azurerm_virtual_network" "example" {
   address_space       = var.virtual_network_address_space
   dns_servers         = []
 
-  subnet {
-    name             = var.virtual_network_subnet_name
-    address_prefixes = [var.virtual_network_subnet_address_prefix]
-  }
-
   tags = {
     environment = var.tags["environment"]
   }
+}
+
+resource "azurerm_subnet" "example" {
+  name                 = var.virtual_network_subnet_name
+  resource_group_name  = var.resource_group_name
+  virtual_network_name = azurerm_virtual_network.example.name
+  address_prefixes     = [var.virtual_network_subnet_address_prefix]
+
+  # delegation {
+  #   name = "delegation"
+
+  #   service_delegation {
+  #     name    = "Microsoft.ContainerInstance/containerGroups"
+  #     actions = ["Microsoft.Network/virtualNetworks/subnets/join/action", "Microsoft.Network/virtualNetworks/subnets/prepareNetworkPolicies/action"]
+  #   }
+  # }
 }
 
 resource "azurerm_subnet_network_security_group_association" "example" {
