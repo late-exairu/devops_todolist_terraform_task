@@ -16,7 +16,7 @@ resource "azurerm_ssh_public_key" "main" {
   name                = var.ssh_key_name
   location            = var.location
   resource_group_name = var.resource_group_name
-  public_key          = file(var.ssh_public_key_path)
+  public_key          = var.ssh_public_key
 }
 
 

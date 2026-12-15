@@ -43,10 +43,9 @@ variable "ssh_key_name" {
   default     = "linuxboxsshkey"
 }
 
-variable "ssh_public_key_path" {
-  description = "The path to the SSH public key."
+variable "ssh_public_key" {
+  description = "The SSH public key."
   type        = string
-  default     = "~/.ssh/id_rsa.pub"
 }
 
 variable "subnet_id" {
