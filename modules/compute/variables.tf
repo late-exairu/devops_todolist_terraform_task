@@ -16,7 +16,7 @@ variable "tags" {
 variable "pip_address_allocation" {
   description = "The allocation method for the private IP address."
   type        = string
-  default     = "Static"
+  default     = "Dynamic"
 }
 
 variable "vm_name" {
@@ -28,7 +28,7 @@ variable "vm_name" {
 variable "vm_size" {
   description = "The size of the virtual machine."
   type        = string
-  default    = "Standard_DS1_v2"
+  default     = "Standard_DS1_v2"
 }
 
 variable "vm_admin_username" {
@@ -47,4 +47,14 @@ variable "ssh_public_key_path" {
   description = "The path to the SSH public key."
   type        = string
   default     = "~/.ssh/id_rsa.pub"
+}
+
+variable "subnet_id" {
+  description = "The ID of the subnet to attach to the network interface."
+  type        = string
+}
+
+variable "public_ip_id" {
+  description = "The ID of the public IP address to attach to the network interface."
+  type        = string
 }

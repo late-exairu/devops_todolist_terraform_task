@@ -16,47 +16,47 @@ variable "tags" {
 # Network variables
 variable "virtual_network_name" {
   description = "The name of the virtual network."
-  type = string
-  default = "vnet"
+  type        = string
+  default     = "vnet"
 }
 
 variable "virtual_network_address_space" {
   description = "The address space of the virtual network."
-  type = list(string)
-  default = ["10.0.0.0/16"]
+  type        = list(string)
+  default     = ["10.0.0.0/16"]
 }
 
 # Subnet variables
 variable "virtual_network_subnet_name" {
   description = "The name of the subnet."
-  type = string
-  default = "default"
+  type        = string
+  default     = "default"
 }
 
 variable "virtual_network_subnet_address_prefix" {
   description = "The address prefix of the subnet."
-  type = string
-  default = "10.0.0.0/24"
+  type        = string
+  default     = "10.0.0.0/24"
 }
 
 # Security group variables
 variable "network_security_group_name" {
   description = "The name of the network security group."
-  type = string
-  default = "defaultnsg"
+  type        = string
+  default     = "defaultnsg"
 }
 
 # Public IP variables
 variable "public_ip_name" {
   description = "The name of the public IP address."
-  type = string
-  default = "linuxboxpip"
+  type        = string
+  default     = "linuxboxpip"
 }
 
 variable "public_ip_allocation_method" {
   description = "The allocation method for the public IP address."
-  type = string
-  default = "Static"
+  type        = string
+  default     = "Static"
 }
 
 variable "public_ip_domain_name_label_prefix" {

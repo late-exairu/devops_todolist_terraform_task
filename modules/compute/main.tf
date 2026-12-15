@@ -1,29 +1,29 @@
 
-resource "azurerm_network_interface" "example" {
+resource "azurerm_network_interface" "main" {
   name                = "${var.vm_name}-nic"
-  location            = azurerm_resource_group.example.location
-  resource_group_name = azurerm_resource_group.example.name
+  location            = var.location
+  resource_group_name = var.resource_group_name
 
   ip_configuration {
     name                          = "internal"
-    subnet_id                     = azurerm_subnet.example.id
+    subnet_id                     = var.subnet_id
     private_ip_address_allocation = var.pip_address_allocation
-    public_ip_address_id          = azurerm_public_ip.example.id
+    public_ip_address_id          = var.public_ip_id
   }
 }
 
 resource "azurerm_ssh_public_key" "main" {
   name                = var.ssh_key_name
-  location            = azurerm_resource_group.example.location
-  resource_group_name = azurerm_resource_group.example.name
+  location            = var.location
+  resource_group_name = var.resource_group_name
   public_key          = file(var.ssh_public_key_path)
 }
 
 
 resource "azurerm_linux_virtual_machine" "main" {
   name                  = var.vm_name
-  location              = azurerm_resource_group.example.location
-  resource_group_name   = azurerm_resource_group.example.name
+  location              = var.location
+  resource_group_name   = var.resource_group_name
   size                  = var.vm_size
   admin_username        = var.vm_admin_username
   network_interface_ids = [azurerm_network_interface.main.id]
@@ -54,6 +54,6 @@ resource "azurerm_virtual_machine_extension" "app" {
   type_handler_version = "2.1"
 
   protected_settings = jsonencode({
-    script = base64encode(file("${path.module}/install-app.sh"))
+    script = base64encode(file("${path.module}/../../install-app.sh"))
   })
 }

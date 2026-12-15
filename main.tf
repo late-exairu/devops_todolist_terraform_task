@@ -31,6 +31,8 @@ module "compute" {
   resource_group_name = azurerm_resource_group.example.name
   location            = azurerm_resource_group.example.location
   tags                = var.tags
+  subnet_id           = module.network.subnet_id
+  public_ip_id        = module.network.public_ip_id
 }
 
 module "storage" {
